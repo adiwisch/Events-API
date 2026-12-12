@@ -1,4 +1,4 @@
-import uuid
+import time
 import pytest
 import requests
 
@@ -7,7 +7,7 @@ BASE_URL = "http://localhost:5000"
 
 @pytest.fixture
 def unique_username():
-    return f"testuser_{uuid.uuid4().hex[:8]}"
+    return f"testuser_{int(time.time() * 1000)}"
 
 
 @pytest.fixture

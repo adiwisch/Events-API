@@ -1,4 +1,4 @@
-import uuid
+import time
 import requests
 import pytest
 from tests.conftest import BASE_URL
@@ -13,14 +13,14 @@ def test_health_endpoint_returns_healthy():
 
 
 def test_register_user_creates_new_user():
-    username = f"testuser_{uuid.uuid4().hex[:8]}"
+    username = f"testuser_{int(time.time() * 1000)}"
     response = requests.post(f"{BASE_URL}/api/auth/register", json={"username": username, "password": "pass123"})
     assert response.status_code == 201
     assert response.json()["user"]["username"] == username
 
 
 def test_login_returns_jwt_token():
-    username = f"testuser_{uuid.uuid4().hex[:8]}"
+    username = f"testuser_{int(time.time() * 1000)}"
     requests.post(f"{BASE_URL}/api/auth/register", json={"username": username, "password": "pass123"})
     response = requests.post(f"{BASE_URL}/api/auth/login", json={"username": username, "password": "pass123"})
     assert response.status_code == 200
@@ -55,7 +55,7 @@ def test_rsvp_to_public_event_without_token(auth_token):
 # --- Fehler- / Grenzfalltests ---
 
 def test_duplicate_username_returns_400():
-    username = f"testuser_{uuid.uuid4().hex[:8]}"
+    username = f"testuser_{int(time.time() * 1000)}"
     requests.post(f"{BASE_URL}/api/auth/register", json={"username": username, "password": "pass123"})
     response = requests.post(f"{BASE_URL}/api/auth/register", json={"username": username, "password": "pass123"})
     assert response.status_code == 400
