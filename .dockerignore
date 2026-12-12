@@ -1,0 +1,46 @@
+# Python Virtual Environment
+venv/
+.venv/
+env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE / Editor
+.idea/
+.vscode/
+*.iml
+
+# Git
+.git/
+.gitignore
+
+# Environment / Secrets
+.env
+.env.*
+!.env.example
+
+# Tests
+tests/
+
+# Test Cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local Database
+*.db
+*.sqlite*
+
+# Logs
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile
+.dockerignore
